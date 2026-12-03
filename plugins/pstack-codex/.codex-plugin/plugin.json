@@ -1,0 +1,15 @@
+{
+  "name": "pstack-codex",
+  "version": "0.15.50",
+  "description": "pstack engineering workflows, independent reviews, verification and recovery for Codex.",
+  "author": { "name": "Lauren Tan and pstack-codex contributors" },
+  "homepage": "https://github.com/cursor/plugins/tree/main/pstack",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "pstack for Codex",
+    "shortDescription": "Engineering playbooks, delegation and verification",
+    "longDescription": "Route development work through pstack playbooks. Compare options, run independent reviews and verify changes against the real artifact.",
+    "category": "Engineering"
+  }
+}

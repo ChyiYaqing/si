@@ -1,0 +1,38 @@
+name: Check upstream pstack
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "15 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Codex CLI
+        run: npm install -g @openai/codex@0.172.0
+      - name: Verify the pinned package
+        run: |
+          python3 scripts/sync-upstream.py --check
+          scripts/validate.sh --require-codex
+      - name: Render the current upstream
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/sync-upstream.py --ref main --output "$RUNNER_TEMP/pstack-next"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        with:
+          name: pstack-upstream-candidate
+          path: ${{ runner.temp }}/pstack-next
+          if-no-files-found: error
