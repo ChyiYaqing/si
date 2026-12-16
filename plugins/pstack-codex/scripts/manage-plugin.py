@@ -3,6 +3,7 @@
 
 import argparse
 import fcntl
+import hashlib
 import json
 import os
 import runpy
@@ -96,21 +97,65 @@ def role_sources():
     return sources
 
 
-def replace_links(roles, cache, desired):
-    with tempfile.TemporaryDirectory(prefix=".pstack-links-", dir=roles) as temporary:
-        for name, target in desired.items():
-            destination = roles / name
-            if owned_link(destination, cache):
-                if destination.readlink() == target:
+def managed_roles(home, cache, required=()):
+    manifest = home / ".pstack-roles.json"
+    if manifest.is_symlink():
+        raise ValueError(f"role manifest must not be a symlink: {manifest}")
+    hashes = json.loads(manifest.read_bytes()) if manifest.exists() else {}
+    if not isinstance(hashes, dict):
+        raise ValueError(f"invalid role manifest: {manifest}")
+    managed = {}
+    for path in (home / "agents").glob("pstack-*.toml"):
+        if owned_link(path, cache):
+            managed[path.name] = path.readlink()
+        elif path.name in hashes and not path.is_symlink() and path.is_file():
+            content = path.read_bytes()
+            if hashlib.sha256(content).hexdigest() == hashes[path.name]:
+                managed[path.name] = content
+    for name in required:
+        path = home / "agents" / name
+        if name not in managed and (path.exists() or path.is_symlink()):
+            raise ValueError(f"agent path is already in use: {path}")
+    return managed
+
+
+def replace_roles(home, previous, sources):
+    roles = home / "agents"
+    manifest = home / ".pstack-roles.json"
+    hashes = {name: hashlib.sha256(data).hexdigest() for name, data in sources.items()}
+    with tempfile.TemporaryDirectory(prefix=".pstack-roles-", dir=home) as directory:
+        staging = Path(directory)
+        for name, data in sources.items():
+            (staging / name).write_bytes(data)
+        index = staging / manifest.name
+        index.write_text(json.dumps(hashes, sort_keys=True) + "\n")
+        changed = []
+        try:
+            for name in sorted(previous.keys() | sources.keys()):
+                if previous.get(name) == sources.get(name):
                     continue
-                link = Path(temporary) / name
-                link.symlink_to(target)
-                link.replace(destination)
-            else:
-                destination.symlink_to(target)
-    for link in roles.glob("pstack-*.toml"):
-        if link.name not in desired and owned_link(link, cache):
-            link.unlink()
+                path = roles / name
+                changed.append(name)
+                if name in sources:
+                    (staging / name).replace(path)
+                else:
+                    path.unlink()
+            index.replace(manifest)
+        except (OSError, KeyboardInterrupt):
+            for name in reversed(changed):
+                path = roles / name
+                if name not in previous:
+                    path.unlink(missing_ok=True)
+                    continue
+                original = previous[name]
+                saved = staging / name
+                saved.unlink(missing_ok=True)
+                if isinstance(original, Path):
+                    saved.symlink_to(original)
+                else:
+                    saved.write_bytes(original)
+                saved.replace(path)
+            raise
 
 
 def restore_settings(home, previous):
@@ -135,14 +180,8 @@ def install(home, operation, cache):
 
     roles = home / "agents"
     roles.mkdir(exist_ok=True)
-    for name in sources:
-        destination = roles / name
-        if (destination.exists() or destination.is_symlink()) and not owned_link(destination, cache):
-            raise ValueError(f"agent path is already in use: {destination}")
+    previous_roles = managed_roles(home, cache, sources)
 
-    previous_links = {
-        link.name: link.readlink() for link in roles.glob("pstack-*.toml") if owned_link(link, cache)
-    }
     cache.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix=".pstack-recovery-", dir=cache.parent))
     backup = staging / "previous-cache"
@@ -162,7 +201,9 @@ def install(home, operation, cache):
             for name, target in targets.items():
                 if target.is_symlink() or not target.is_file() or target.read_bytes() != sources[name]:
                     raise ValueError(f"agent definition changed during install: {target}")
-            replace_links(roles, cache, targets)
+            if managed_roles(home, cache, sources) != previous_roles:
+                raise ValueError("agent files changed during install")
+            replace_roles(home, previous_roles, sources)
         except INSTALL_ERRORS as error:
             keep_backup = True
             try:
@@ -170,7 +211,6 @@ def install(home, operation, cache):
                     cache.rename(staging / "failed-cache")
                 if backup.exists():
                     backup.rename(cache)
-                replace_links(roles, cache, previous_links)
                 restore_settings(home, previous)
             except (*INSTALL_ERRORS, RuntimeError) as rollback:
                 raise RuntimeError(f"{error}; rollback failed: {rollback}. Recovery files: {staging}") from error
@@ -183,12 +223,15 @@ def install(home, operation, cache):
 
 
 def uninstall(home, cache):
+    previous = managed_roles(home, cache)
     if check_marketplace(settings(home), allow_moved=True):
         codex(home, "marketplace", "remove", MARKET)
     codex(home, "remove", PLUGIN)
-    for link in (home / "agents").glob("pstack-*.toml"):
-        if owned_link(link, cache):
-            link.unlink()
+    if managed_roles(home, cache) != previous:
+        raise ValueError("agent files changed during uninstall")
+    for name in previous:
+        (home / "agents" / name).unlink()
+    (home / ".pstack-roles.json").unlink(missing_ok=True)
     print(f"{PLUGIN} was removed from {home}.")
 
 

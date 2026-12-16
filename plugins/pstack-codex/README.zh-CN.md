@@ -13,10 +13,11 @@ cd pstack-codex
 ./install.sh
 ```
 
-安装脚本注册本地 marketplace、启用插件，并在 `$CODEX_HOME/agents/` 下注册角色链接。默认目录为 `~/.codex/agents/`。保持源码目录的位置稳定，方便 Codex 刷新缓存。三个安装管理脚本都接受 `--codex-home PATH`，可用于独立配置目录。
+安装脚本注册本地 marketplace、启用插件，并在 `$CODEX_HOME/agents/` 下安装六个普通 TOML 角色文件。默认目录为 `~/.codex/agents/`。保持源码目录的位置稳定，方便 Codex 刷新缓存。三个安装管理脚本都接受 `--codex-home PATH`，可用于独立配置目录。
 
 - 更新源码后执行 `./update.sh`。版本号相同时也会刷新插件缓存。
-- 执行 `./uninstall.sh` 可移除插件、marketplace 和安装脚本管理的角色链接。
+- 安装和更新会自动迁移旧版角色软链接，并在 `$CODEX_HOME/.pstack-roles.json` 中记录文件的 SHA-256 摘要。遇到用户修改过的角色或同名自建文件时，安装和更新会停止，卸载会保留这些文件。
+- 执行 `./uninstall.sh` 可移除插件、marketplace 和安装脚本管理且未经修改的角色文件。
 - 可在受信任项目的 `.codex/agents/` 中添加同名角色，覆盖用户级角色并设置当前环境支持的模型。
 
 ## 调用

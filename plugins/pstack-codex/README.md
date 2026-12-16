@@ -13,9 +13,11 @@ cd pstack-codex
 ./install.sh
 ```
 
-The installer registers the local marketplace, enables the plugin through Codex, and links six TOML roles under `$CODEX_HOME/agents/` (default `~/.codex/agents/`). Keep this directory at a stable location for marketplace refreshes. Use `--codex-home PATH` on any lifecycle command to target a separate Codex profile.
+The installer registers the local marketplace, enables the plugin through Codex, and installs six regular TOML files under `$CODEX_HOME/agents/` (default `~/.codex/agents/`). Keep this directory at a stable location for marketplace refreshes. Use `--codex-home PATH` on any lifecycle command to target a separate Codex profile.
 
-Run `./update.sh` after updating the package files. It refreshes the installed cache even when the manifest version stays the same. Run `./uninstall.sh` to remove the plugin, its marketplace and its managed links. A same-named role you created yourself takes precedence in a trusted project's `.codex/agents/`.
+Run `./update.sh` after updating the package files. It refreshes the installed cache even when the manifest version stays the same. Run `./uninstall.sh` to remove the plugin, its marketplace and its unmodified managed roles. A same-named role you created yourself takes precedence in a trusted project's `.codex/agents/`.
+
+Install and update migrate legacy role links automatically. The installer records SHA-256 hashes in `$CODEX_HOME/.pstack-roles.json`. An edited or unrelated role with the same name blocks installation and updates. Uninstall preserves those files.
 
 For a CLI-only plugin installation without the extra agent roles, run `codex plugin marketplace add "$(pwd -P)"` followed by `codex plugin add pstack-codex@pstack-local`. The workflows can use Codex's built-in roles in this setup.
 

@@ -317,6 +317,51 @@ class NativeTests(unittest.TestCase):
             "PSTACK_TEST_INTERRUPT": "yes" if interrupt else "no",
         }
 
+    def test_role_write_failure_restores_files_and_links(self):
+        _, _, home, _ = self.fixture()
+        roles = home / "agents"
+        roles.mkdir()
+        regular = roles / "pstack-architect.toml"
+        link = roles / "pstack-reviewer.toml"
+        regular.write_bytes(b"original")
+        link.symlink_to("previous.toml")
+        previous = {regular.name: regular.read_bytes(), link.name: link.readlink()}
+        sources = {name: b"updated" for name in (*previous, "pstack-verifier.toml")}
+        manifest = home / ".pstack-roles.json"
+        manifest.mkdir()
+        replace = runpy.run_path(str(ROOT / "scripts/manage-plugin.py"))["replace_roles"]
+        with self.assertRaises(OSError):
+            replace(home, previous, sources)
+        self.assertEqual(regular.read_bytes(), b"original")
+        self.assertEqual(link.readlink(), Path("previous.toml"))
+        self.assertEqual(set(roles.iterdir()), {regular, link})
+
+    def test_migrate_links_and_protect_edited_roles(self):
+        top, package, home, env = self.fixture()
+        command(package / "install.sh", cwd=top, env=env)
+        cache = home / "plugins/cache/pstack-local/pstack-codex"
+        cached = next(cache.glob("*/agents/pstack-reviewer.toml"))
+        role = home / "agents" / cached.name
+        role.unlink()
+        role.symlink_to(cached)
+        command(package / "update.sh", cwd=top, env=env)
+        self.assertFalse(role.is_symlink())
+        with os.fdopen(os.open(role, os.O_RDONLY | os.O_NOFOLLOW), "rb") as reader:
+            self.assertEqual(reader.read(), cached.read_bytes())
+        source = package / "agents" / role.name
+        source.write_bytes(source.read_bytes() + b"\n# patched\n")
+        command(package / "update.sh", cwd=top, env=env)
+        self.assertEqual(role.read_bytes(), source.read_bytes())
+        edited = role.read_bytes() + b"# personal\n"
+        role.write_bytes(edited)
+        rejected = command(package / "update.sh", cwd=top, env=env, check=False)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("already in use", rejected.stderr)
+        self.assertEqual(role.read_bytes(), edited)
+        command(package / "uninstall.sh", cwd=top, env=env)
+        self.assertEqual(list(role.parent.iterdir()), [role])
+        self.assertEqual(role.read_bytes(), edited)
+
     def test_invalid_role_does_not_replace_installed_files(self):
         top, package, home, env = self.fixture()
         command(package / "install.sh", cwd=top, env=env)
@@ -324,12 +369,11 @@ class NativeTests(unittest.TestCase):
         source = package / "agents" / role
         original = source.read_bytes()
         installed = home / "agents" / role
-        original_target = installed.readlink()
         source.unlink()
         source.symlink_to("missing.toml")
         rejected = command(package / "update.sh", cwd=top, env=env, check=False)
         self.assertNotEqual(rejected.returncode, 0)
-        self.assertEqual(installed.readlink(), original_target)
+        self.assertFalse(installed.is_symlink())
         self.assertEqual(installed.read_bytes(), original)
 
         source.unlink()
@@ -346,7 +390,7 @@ class NativeTests(unittest.TestCase):
         rejected = command(package / "update.sh", cwd=top, env=env, check=False)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn(role, rejected.stderr)
-        self.assertEqual(installed.readlink(), original_target)
+        self.assertFalse(installed.is_symlink())
         self.assertEqual(installed.read_bytes(), original)
 
     def test_post_install_failure_rolls_back_cache_links_and_enablement(self):
@@ -359,7 +403,10 @@ class NativeTests(unittest.TestCase):
         )
         before = tomllib.loads(config.read_text())
         role = home / "agents/pstack-reviewer.toml"
-        previous_path, previous_role = role.readlink(), role.read_bytes()
+        previous_path = next(home.glob("plugins/cache/pstack-local/pstack-codex/*/agents/pstack-reviewer.toml"))
+        previous_role = role.read_bytes()
+        role.unlink()
+        role.symlink_to(previous_path)
         (package / "agents/pstack-reviewer.toml").write_text(previous_role.decode() + "\n# Updated\n")
         manifest = package / ".codex-plugin/plugin.json"
         values = json.loads(manifest.read_text())
@@ -478,7 +525,7 @@ class NativeTests(unittest.TestCase):
             self.assertNotIn("pstack-codex:poteto-mode", prompt)
             for role in ROLES:
                 self.assertIn(role.stem, prompt)
-                self.assertTrue((codex_dir / "agents" / role.name).is_symlink())
+                self.assertFalse((codex_dir / "agents" / role.name).is_symlink())
 
             marker = "Pstack native installation fixture marker."
             skill_file = package / "skills/poteto-mode/SKILL.md"
@@ -523,7 +570,8 @@ class NativeTests(unittest.TestCase):
             command(package / "update.sh", cwd=fixture, env=env)
             for role in ROLES:
                 self.assertTrue((codex_dir / "agents" / role.name).resolve(strict=True).is_file())
-                self.assertIn("99.0.0", (codex_dir / "agents" / role.name).readlink().parts)
+                self.assertFalse((codex_dir / "agents" / role.name).is_symlink())
+                self.assertEqual((codex_dir / "agents" / role.name).read_bytes(), role.read_bytes())
             self.assertEqual(old_temp_name.read_text(), "unrelated file\n")
 
             conflict.unlink()
@@ -531,7 +579,7 @@ class NativeTests(unittest.TestCase):
             for _ in range(2):
                 command(package / "uninstall.sh", cwd=fixture, env=env)
             self.assertEqual(conflict.read_text(), "personal override\n")
-            self.assertFalse(any((codex_dir / "agents" / role.name).is_symlink() for role in ROLES))
+            self.assertEqual(set(conflict.parent.iterdir()), {conflict, old_temp_name})
             after = json.loads(command("codex", "plugin", "marketplace", "list", "--json",
                                        cwd=fixture, env=env).stdout)
             self.assertNotIn("pstack-local", {entry["name"] for entry in after["marketplaces"]})
