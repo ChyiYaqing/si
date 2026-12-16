@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md) · [Workflow guide](docs/guide/README.md) · [Compatibility](docs/compatibility.md)
 
-pstack brings verifiable engineering playbooks to Codex. It includes 59 upstream skills, native agent roles for delegation and review, scoped session history, PR monitoring, and formal verification tools.
+pstack brings verifiable engineering playbooks to Codex. It includes 60 upstream skills, native agent roles for delegation and review, scoped session history, PR monitoring, and formal verification tools.
 
 ## Install
 
@@ -38,4 +38,4 @@ Read the [Codex harness guide](docs/harness/codex.md) for native subagents, work
 
 Run `scripts/validate.sh` for packaging checks and a temporary native CLI installation. See [Upstream maintenance](docs/upstream.md) for the pinned source, overlay and update workflow.
 
-Adapted from [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack), version 0.15.50. [MIT license](LICENSE).
+Adapted from [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack), version 0.15.51. [MIT license](LICENSE).

@@ -1,6 +1,6 @@
 {
   "name": "pstack-codex",
-  "version": "0.15.50",
+  "version": "0.15.51",
   "description": "pstack engineering workflows, independent reviews, verification and recovery for Codex.",
   "author": { "name": "Lauren Tan and pstack-codex contributors" },
   "homepage": "https://github.com/cursor/plugins/tree/main/pstack",

@@ -1,6 +1,6 @@
 ### Eval
 
-**You own the experiment design. Plan, blind, run, synthesize.**
+**You own the experiment design. Plan, blind, run, synthesize.** Scale the design to the change: skip full evals for mechanical fixes, and use only the controls that can change the merge decision.
 
 **Non-negotiables for blinding:**
 
@@ -10,16 +10,16 @@
 - Sanitize directory and slug names. Use project-shaped names a user might pick.
 - Don't tell the candidate other candidates exist.
 - The judge can know it's judging but sees outputs by sanitized label only, never by model name.
-- Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each came from.
+- Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each output came from. For pairwise judging, swap A/B order across two passes (count order flips as ties) to cancel position bias, and check whether winners are simply longer (verbosity bias).
 
 **Steps:**
 
-1. **Frame.** State what variant is under test and what behavior counts as success. Write the rubric (3-6 concrete criteria) for the judge only. Hold it back from candidates.
+1. **Frame and preregister.** Freeze the variants, tasks, grading checks, exclusion rule, and promote threshold before running. Pair the variant against an unmodified control arm on identical `(task, model)` cells. Add a negative-control task when the edit could over-trigger or bloat unrelated work. For multi-part edits, run an ablation (minimal subset or leave-one-out) so dead clauses do not ride along. Define deterministic behavioral checks first; write a 3-6 criterion rubric only for subjective dimensions a judge must score, and hold both back from candidates.
 2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
-3. **Author one organic prompt.** What a user would type. No leakage of what's being measured.
-4. **Run the candidates.** Give each native Codex delegate the same prompt, the scoped fixture and an isolated output path. Use independent contexts and record role, model and tool availability for each lane. If independent runs are required and unavailable, report that gate as unverified.
-5. **Use a fresh blinded judge** per the **arena** skill's Phase C. Supply the rubric and sanitized candidate labels. Record an unavailable independent judge as an unverified check.
-6. **Verify the chain from evidence.** Use candidate-local logs, commands, emitted artifacts and a scoped transcript when the runtime exposes one. Trace each result through the assigned revision and test. Mark any unavailable trace as unverified.
-7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
+3. **Author organic prompts.** Use what a user would type. No leakage of what's being measured. Pilot baseline once to rule out ceiling or floor effects before scaling up.
+4. **Run the candidates.** Give each native Codex delegate the same prompt per `(task, model)` cell, a scoped fixture and an isolated output path. Record the available roles, models and tools. When variance could change the verdict, run at least two independent trials per cell and report the spread or `pass^k`. Treat differences within the noise as inconclusive. Mark unavailable independent runs as unverified.
+5. **Grade deterministic checks first.** If judgment is still needed, use a fresh blinded judge from a different vendor per the **arena** skill's Phase C. Supply only the subjective rubric and sanitized outputs. Mark an unavailable independent or cross-vendor check as unverified.
+6. **Verify isolation and adherence.** Use candidate-local logs, commands, artifacts and scoped transcripts when available. Check that the treatment opened the variant and the control never read sibling variants, Git history or other runs. Trace each result to the assigned revision and test. Mark missing evidence as unverified. Report totals for all assigned runs, including dropouts and deviations, before reporting results for compliant runs alone.
+7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. When output quality is human-read prose or judgment, include blinded baseline-vs-variant pairs so the operator can judge quality directly. Synthesize.
 
-**Reply:** variant under test, rubric, per-candidate notes, judge's verdict, your synthesis, and a recommendation for whether to promote the variant.
+**Reply:** variant under test, checks and rubric, per-candidate notes, judge's verdict (if run), blinded pairs (when prose or judgment matters), your synthesis, and a recommendation for whether to promote, trim, or reject the variant.

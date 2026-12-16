@@ -295,7 +295,7 @@ index 828c958..83c2c9e 100644
  
  You don't invoke principles. You use their names to steer. Each name points at a complete rule the agent has already read, so one phrase redirects the work more precisely than a paragraph of instructions.
 diff --git a/docs/guide/09-make-it-yours.md b/docs/guide/09-make-it-yours.md
-index 11a291f..d2348e5 100644
+index 8b96c49..729549a 100644
 --- a/docs/guide/09-make-it-yours.md
 +++ b/docs/guide/09-make-it-yours.md
 @@ -1,5 +1,8 @@
@@ -304,7 +304,7 @@ index 11a291f..d2348e5 100644
 +
 +> This guide keeps pstack's upstream examples. Use the [Codex harness guide](../harness/codex.md) for current invocation, agent and tool mappings.
 +
- poteto-mode is one person's style. The playbooks, routing, and model roles underneath it work just as well with yours. This page covers generating a personal mode, capturing lessons from a session, fixing the repo so agents stop repeating mistakes, authoring a focused skill, and testing a skill change before you trust it.
+ poteto-mode is one person's style. The playbooks, routing, and model roles underneath it work just as well with yours. This page covers generating a personal mode, capturing lessons from a session, fixing the repo so agents stop repeating mistakes, pruning agent-facing prose, authoring a focused skill, and testing a skill change before you trust it.
  
  Start smaller than you think. You don't need many skills on day one, or even this whole plugin. Prompt plainly, watch where agents fail, and add a skill or a check when the same failure shows up twice.
 @@ -10,7 +13,7 @@ Start smaller than you think. You don't need many skills on day one, or even thi
@@ -316,7 +316,7 @@ index 11a291f..d2348e5 100644
  
  Run it again whenever your habits drift:
  
-@@ -57,7 +60,7 @@ When you already know the workflow you want to capture:
+@@ -67,7 +70,7 @@ When you already know the workflow you want to capture:
  $pstack-codex:poteto-mode write a skill for verifying database migrations in this repo
  ```
  
@@ -636,11 +636,34 @@ index 2e20727..3004827 100644
  3. Fix trivial accepted flags directly by deleting a dead path, dropping a parameter, or using the real API. If any fix needs a shape, run `$pstack-codex:architect` once for the accepted set and surrounding code. Stop at the sketch. Architect shapes. Step 4 implements.
  4. Implement the smallest root-cause fix in scope. Remove every named workaround. If the root cause is out of scope, land the smallest in-scope fix and report the rest open. The **principle-fix-root-causes** and **principle-redesign-from-first-principles** skills guide intent only. Neither authorizes widening the fence nor fixing instances outside it. Never bolt on symptom guards.
  5. Constraint comments say `do not remove`, `do not change wording`, or `talk to X before changing`. Leave keeps about things we cannot change. Offer the cheapest in-scope type, runtime, test, or CI lint. Wait for interactive approval. Unattended and eval require caller pre-approval. If approved, encode then delete. Otherwise delete, report the constraint open, and sketch out-of-scope work.
+diff --git a/skills/no-prose/SKILL.md b/skills/no-prose/SKILL.md
+index 3e08c73..a8af62e 100644
+--- a/skills/no-prose/SKILL.md
++++ b/skills/no-prose/SKILL.md
+@@ -7,6 +7,8 @@ description: "Audit unstructured agent-facing prose, replace enforceable rules w
+ 
+ Audit unstructured agent-facing text in scope, replace enforceable rules with executable code, types, lints, or tests, and keep only prose that proves its value under blinded ablation.
+ 
++Read [the Codex harness guide](../../docs/harness/codex.md) for tool, agent and path conventions. Respect the requested scope and permissions for edits and delegation. For an audit-only request, report proposed changes without modifying files.
++
+ Scope defaults to the repository root, or to the directories and files the caller names.
+ 
+ ## 1. Inventory and classify
+@@ -34,7 +36,8 @@ Follow the [Eval playbook](../poteto-mode/playbooks/eval.md) of the **poteto-mod
+    - Condition A has the full current instructions and skills.
+    - Condition B has domain-only instructions.
+    - Condition C has minimal root instructions only, with zero skills and zero extra docs.
+-4. Audit every run's raw transcript for actual file opens and leaks. Distinguish files the agent actually opened from files merely sitting in the system prompt, and flag any cross-condition read of git history, sibling branches, or other runs.
++4. Audit each available, scoped run transcript for actual file opens and leaks. Distinguish files the agent actually opened from files merely sitting in the system prompt, and flag any cross-condition read of git history, sibling branches, or other runs.
++   Mark missing transcripts or unavailable independent checks as unverified.
+ 5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge model from another vendor, counterbalancing order for pairwise comparisons.
+ 
+ ## 4. Report, prune by the rule, and encode failures
 diff --git a/skills/poteto-help/SKILL.md b/skills/poteto-help/SKILL.md
-index d8f5137..5e83708 100644
+index c113ec4..dbfcad4 100644
 --- a/skills/poteto-help/SKILL.md
 +++ b/skills/poteto-help/SKILL.md
-@@ -3,160 +3,19 @@ name: poteto-help
+@@ -3,162 +3,23 @@ name: poteto-help
  description: Guides users through pstack setup, $pstack-codex:poteto-mode, and picking the skill, playbook, or principle for a task. Type $pstack-codex:poteto-help with a question.
  ---
  
@@ -738,6 +761,7 @@ index d8f5137..5e83708 100644
 -| Turn their own working habits into a personal mode skill | [`$pstack-codex:automate-me`](../automate-me/SKILL.md) |
 -| Turn what a finished task taught into skill edits | [`$pstack-codex:reflect`](../reflect/SKILL.md) |
 -| Stop agents from repeating the same mistakes in this repo | [`$pstack-codex:correct`](../correct/SKILL.md) |
+-| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`$pstack-codex:no-prose`](../no-prose/SKILL.md) |
 -| Build a page whose buttons wake a Grok Bot over a webhook | [`$pstack-codex:make-bot-ui`](../make-bot-ui/SKILL.md) |
 -| Find their way around pstack | `$pstack-codex:poteto-help` |
 -
@@ -750,6 +774,7 @@ index d8f5137..5e83708 100644
 -- `$pstack-codex:interrogate` reviews the diff. `$pstack-codex:blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 -- `$pstack-codex:recall` rebuilds context across recent chats. `$pstack-codex:ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 -- `$pstack-codex:figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
+-- `$pstack-codex:correct` starts from recurring agent mistakes and encodes fixes. `$pstack-codex:no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 -
 -Not in pstack:
 -
@@ -809,12 +834,16 @@ index d8f5137..5e83708 100644
 +| --- | --- |
 +| Check installation and role availability | [setup-pstack](../setup-pstack/SKILL.md) |
 +| Understand how code works or why it changed | [how](../how/SKILL.md), [why](../why/SKILL.md), [teach](../teach/SKILL.md) |
++| Find precise terms for a problem | [reframe](../reframe/SKILL.md) |
 +| Compare implementations or design alternatives | [arena](../arena/SKILL.md), [architect](../architect/SKILL.md) |
 +| Parallelize independent slices | [swarm](../swarm/SKILL.md) |
 +| Independently challenge a change | [interrogate](../interrogate/SKILL.md), [no-comments](../no-comments/SKILL.md) |
 +| Build a project verification driver | [create-verification-skill](../create-verification-skill/SKILL.md) |
 +| Understand or continue prior work | [recall](../recall/SKILL.md), [session pickup](../poteto-mode/playbooks/session-pickup.md) |
 +| Capture or apply lessons | [reflect](../reflect/SKILL.md), [automate-me](../automate-me/SKILL.md), [correct](../correct/SKILL.md) |
++| Audit existing agent instructions and test which ones to keep | [no-prose](../no-prose/SKILL.md) |
++
++Use [correct](../correct/SKILL.md) for recurring mistakes and [no-prose](../no-prose/SKILL.md) to review existing rules and docs.
 +
 +The [guide](../../docs/guide/README.md), [prompting reference](references/prompting.md) and [recipes](references/recipes.md) have examples. The [Codex harness guide](../../docs/harness/codex.md) covers paths, subagents, scheduling and tool availability.
 diff --git a/skills/poteto-help/references/prompting.md b/skills/poteto-help/references/prompting.md
@@ -831,10 +860,10 @@ index 9b02ca6..e0c296a 100644
  - Pre-answer what the agent would stop for, such as "don't ask me before committing".
  - Ask for a decision log to audit later.
 diff --git a/skills/poteto-help/references/recipes.md b/skills/poteto-help/references/recipes.md
-index f08736e..cbdbc0c 100644
+index 113fc6f..1994c54 100644
 --- a/skills/poteto-help/references/recipes.md
 +++ b/skills/poteto-help/references/recipes.md
-@@ -42,7 +42,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
+@@ -44,7 +44,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
  
  ## Away and back
  
@@ -1036,22 +1065,22 @@ index 0e9e734..725f62e 100644
  5. Stage the commits so the failing repro lands before the fix in git history. See the **tdd** skill for the failing-test-first cadence when the bug has a cheap local test path. Skip it when the test would be expensive, integration-heavy, or unclear.
     This is the canonical **sequence-verifiable-units** principle skill, the failing test first and the fix on top.
 diff --git a/skills/poteto-mode/playbooks/eval.md b/skills/poteto-mode/playbooks/eval.md
-index 5e57625..06de8e8 100644
+index 89d25f5..e394ac7 100644
 --- a/skills/poteto-mode/playbooks/eval.md
 +++ b/skills/poteto-mode/playbooks/eval.md
 @@ -17,9 +17,9 @@
- 1. **Frame.** State what variant is under test and what behavior counts as success. Write the rubric (3-6 concrete criteria) for the judge only. Hold it back from candidates.
+ 1. **Frame and preregister.** Freeze the variants, tasks, grading checks, exclusion rule, and promote threshold before running. Pair the variant against an unmodified control arm on identical `(task, model)` cells. Add a negative-control task when the edit could over-trigger or bloat unrelated work. For multi-part edits, run an ablation (minimal subset or leave-one-out) so dead clauses do not ride along. Define deterministic behavioral checks first; write a 3-6 criterion rubric only for subjective dimensions a judge must score, and hold both back from candidates.
  2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
- 3. **Author one organic prompt.** What a user would type. No leakage of what's being measured.
--4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir. Same prompt to each. Pick each subagent's reasoning level for the job, per the Subagents section. An agent that only dispatches, polls, or packs results runs on `claude-opus-5-5-medium-fast`.
--5. **Spawn one blinded judge** on a different model family per the **arena** skill's Phase C. Judge sees outputs by sanitized label and the rubric, never a model name.
--6. **Verify the chain from transcripts, not self-report.** Read each candidate's local transcript under the active workspace's `agent-transcripts/` directory (the system prompt names this path). Do not glob across `~/.cursor/projects/*/`. That crosses workspace boundaries and reads private chats from unrelated projects. Look at which files each candidate actually opened. Grade chain-following from the files it really read plus the shape of the code, never from the candidate's own claims.
-+4. **Run the candidates.** Give each native Codex delegate the same prompt, the scoped fixture and an isolated output path. Use independent contexts and record role, model and tool availability for each lane. If independent runs are required and unavailable, report that gate as unverified.
-+5. **Use a fresh blinded judge** per the **arena** skill's Phase C. Supply the rubric and sanitized candidate labels. Record an unavailable independent judge as an unverified check.
-+6. **Verify the chain from evidence.** Use candidate-local logs, commands, emitted artifacts and a scoped transcript when the runtime exposes one. Trace each result through the assigned revision and test. Mark any unavailable trace as unverified.
- 7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
+ 3. **Author organic prompts.** Use what a user would type. No leakage of what's being measured. Pilot baseline once to rule out ceiling or floor effects before scaling up.
+-4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir with the same prompt per `(task, model)` cell. Run `k >= 2` independent trials per cell when stochastic variance could flip the verdict (report spread or `pass^k`, and call gaps inside noise inconclusive). Pick each subagent's reasoning level for the job, per the Subagents section. An agent that only dispatches, polls, or packs results runs on `claude-opus-5-5-medium-fast`.
+-5. **Grade deterministically first, then spawn one blinded judge** from a vendor other than yours, per the **arena** skill's Phase C (skip the judge when deterministic checks decide the outcome). Judge sees outputs by sanitized label and the subjective rubric only. Never a model name.
+-6. **Verify manipulation adherence and zero contamination from transcripts, not self-report.** Read each candidate's local transcript under the active workspace's `agent-transcripts/` directory (the system prompt names this path). Do not glob across `~/.cursor/projects/*/`. That crosses workspace boundaries and reads private chats from unrelated projects. Confirm treatment opened the variant and control never read sibling variants, git history, or other runs. Grade chain-following from the files really read plus output shape, never self-report. When dropouts or non-adherence occur, report intention-to-treat totals over all assigned runs before any per-protocol slice.
++4. **Run the candidates.** Give each native Codex delegate the same prompt per `(task, model)` cell, a scoped fixture and an isolated output path. Record the available roles, models and tools. When variance could change the verdict, run at least two independent trials per cell and report the spread or `pass^k`. Treat differences within the noise as inconclusive. Mark unavailable independent runs as unverified.
++5. **Grade deterministic checks first.** If judgment is still needed, use a fresh blinded judge from a different vendor per the **arena** skill's Phase C. Supply only the subjective rubric and sanitized outputs. Mark an unavailable independent or cross-vendor check as unverified.
++6. **Verify isolation and adherence.** Use candidate-local logs, commands, artifacts and scoped transcripts when available. Check that the treatment opened the variant and the control never read sibling variants, Git history or other runs. Trace each result to the assigned revision and test. Mark missing evidence as unverified. Report totals for all assigned runs, including dropouts and deviations, before reporting results for compliant runs alone.
+ 7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. When output quality is human-read prose or judgment, include blinded baseline-vs-variant pairs so the operator can judge quality directly. Synthesize.
  
- **Reply:** variant under test, rubric, per-candidate notes, judge's verdict, your synthesis, and a recommendation for whether to promote the variant.
+ **Reply:** variant under test, checks and rubric, per-candidate notes, judge's verdict (if run), blinded pairs (when prose or judgment matters), your synthesis, and a recommendation for whether to promote, trim, or reject the variant.
 diff --git a/skills/poteto-mode/playbooks/feature.md b/skills/poteto-mode/playbooks/feature.md
 index 27d76a5..eba5d80 100644
 --- a/skills/poteto-mode/playbooks/feature.md

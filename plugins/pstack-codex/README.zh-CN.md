@@ -2,7 +2,7 @@
 
 [English](README.md) · [工作流指南](docs/guide/README.md) · [兼容性矩阵](docs/compatibility.md)
 
-pstack 将可验证的工程工作流带到 Codex。插件包含上游的 59 个 Skills、6 个原生子 Agent 角色，以及会话恢复、PR 监控和形式化验证工具。
+pstack 将可验证的工程工作流带到 Codex。插件包含上游的 60 个 Skills、6 个原生子 Agent 角色，以及会话恢复、PR 监控和形式化验证工具。
 
 ## 安装
 
@@ -37,4 +37,4 @@ $pstack-codex:interrogate 独立审查当前 diff，找出有证据的行为回�
 
 通过 `scripts/validate.sh` 验证插件布局、Git 工作树审计和隔离环境中的 Codex 安装流程。固定版本、补丁和更新方法见 [上游同步说明](docs/upstream.md)。
 
-上游为 [Cursor pstack 0.15.50](https://github.com/cursor/plugins/tree/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack)，保留 [MIT 许可证](LICENSE)。
+上游为 [Cursor pstack 0.15.51](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack)，保留 [MIT 许可证](LICENSE)。

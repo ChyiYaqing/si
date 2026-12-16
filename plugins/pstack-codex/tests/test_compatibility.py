@@ -115,7 +115,8 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(f"{catalog['plugins'][0]['name']}@{catalog['name']}", ID)
         self.assertEqual(catalog["plugins"][0]["source"]["path"], "./")
         self.assertEqual(plugin["skills"], "./skills/")
-        self.assertEqual(len(SKILLS), 59)
+        self.assertEqual(len(SKILLS), 60)
+        self.assertIn("no-prose", SKILLS)
         self.assertEqual(len(list((ROOT / "skills/poteto-mode/playbooks").glob("*.md"))), 23)
         for name in SKILLS:
             with self.subTest(skill=name):
