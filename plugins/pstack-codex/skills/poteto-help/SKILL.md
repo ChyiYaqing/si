@@ -14,6 +14,7 @@ Select a pstack skill with `$` and its plugin entry. Start a new engineering tas
 | Find precise terms for a problem | [reframe](../reframe/SKILL.md) |
 | Compare implementations or design alternatives | [arena](../arena/SKILL.md), [architect](../architect/SKILL.md) |
 | Parallelize independent slices | [swarm](../swarm/SKILL.md) |
+| Strip slop from a code diff before commit | [deslop](../deslop/SKILL.md) |
 | Independently challenge a change | [interrogate](../interrogate/SKILL.md), [no-comments](../no-comments/SKILL.md) |
 | Build a project verification driver | [create-verification-skill](../create-verification-skill/SKILL.md) |
 | Understand or continue prior work | [recall](../recall/SKILL.md), [session pickup](../poteto-mode/playbooks/session-pickup.md) |

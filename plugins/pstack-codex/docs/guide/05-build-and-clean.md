@@ -59,7 +59,7 @@ In context, that's enough. [`$pstack-codex:tdd`](../../skills/tdd/SKILL.md) writ
 
 ## Clean before you commit
 
-The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) checks the scoped diff for stale comments and unrelated changes. Poteto-mode applies [unslop](../../skills/unslop/SKILL.md) to the PR description and commit bodies.
+The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) runs [deslop](../../skills/deslop/SKILL.md) on the diff before each commit. Poteto-mode applies [unslop](../../skills/unslop/SKILL.md) to the PR description and commit bodies.
 
 For prose, `$pstack-codex:unslop` takes a target and any extra rules you have:
 
@@ -79,7 +79,7 @@ $pstack-codex:no-comments the diff
 
 [`$pstack-codex:no-comments`](../../skills/no-comments/SKILL.md) spawns [Comment Sicko](../../agents/pstack-comment-sicko.toml), a read-only reviewer with a short keep list: license headers, doc comments on a public API, links that explain what code can't, behavior forced by an external dependency you can't reshape. Everything else goes. A surprise in your own code gets no such pass. The comment comes back as a refactor flag, and `$pstack-codex:no-comments` fixes the flags it accepts at the root cause. When a comment claims a constraint, "do not remove", the skill offers to encode the claim as a type, test, or lint. Either way, the comment comes out.
 
-Inspect the code diff for cleanup, use [unslop](../../skills/unslop/SKILL.md) for prose, and send comment review to [no-comments](../../skills/no-comments/SKILL.md).
+Use [deslop](../../skills/deslop/SKILL.md) for code, [unslop](../../skills/unslop/SKILL.md) for prose, and send comment review to [no-comments](../../skills/no-comments/SKILL.md).
 
 **Pitfall:** cleanup is not optional polish. A diff with narrating comments and defensive dead weight reads as unfinished to reviewers, and the extra code is where the next bug hides. If the diff feels padded, say `deslop it` before you commit, not after review calls it out.
 
