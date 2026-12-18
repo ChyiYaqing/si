@@ -18,7 +18,7 @@ The remaining triggers live only here:
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
-- Before a requested commit, check the scoped diff for unnecessary changes, imports and comments. Before review, run the **no-comments** skill.
+- Before a requested commit, run the **deslop** skill. Before review, run the **no-comments** skill.
 - For UI, IDE or CLI changes, run the real interface with the project's verification driver or a native Codex tool available on the current surface.
 - A number you measured → **benchmark-checklist**.
 - For PR status, use the **Babysit** playbook. For landing a verified stack, use **Shipping** within the authorized queue.

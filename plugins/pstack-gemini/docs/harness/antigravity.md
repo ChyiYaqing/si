@@ -57,4 +57,4 @@ When a skill specifies an exact slug (e.g., `gemini-4-neon-xhigh`) and you are c
 
 ## Cursor-only features
 
-Antigravity has no Cursor Automations (`api2.cursor.sh/automations`), Cursor Bugbot, Cursor Custom Modes, or `cursor-team-kit` (`/deslop`, `control-ui`, `control-cli`). When a step requires one, note `Skipped in Antigravity: <step>. <reason>.` and continue, using standard CLI / `gh` equivalents where applicable.
+Antigravity has no Cursor Automations (`api2.cursor.sh/automations`), Cursor Bugbot, Cursor Custom Modes, or `cursor-team-kit` (`control-ui`, `control-cli`). When a step requires one, note `Skipped in Antigravity: <step>. <reason>.` and continue, using standard CLI / `gh` equivalents where applicable.

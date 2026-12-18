@@ -153,7 +153,7 @@ index 44c9e33..fca820a 100644
  ```text
  $pstack-codex:arena this, 5 candidates. the cache key format is expensive to change later.
 diff --git a/docs/guide/05-build-and-clean.md b/docs/guide/05-build-and-clean.md
-index f608deb..21193db 100644
+index f608deb..269486c 100644
 --- a/docs/guide/05-build-and-clean.md
 +++ b/docs/guide/05-build-and-clean.md
 @@ -1,5 +1,8 @@
@@ -170,7 +170,7 @@ index f608deb..21193db 100644
  ## Clean before you commit
  
 -The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) runs `/deslop` on the diff before each commit, and poteto-mode applies [`$pstack-codex:unslop`](../../skills/unslop/SKILL.md) to the PR description and commit bodies. `/deslop` ships in the `cursor-team-kit` plugin, not in pstack. If you don't have it, ask for the same outcome in plain words: remove narrating comments, unsupported guards, dead compatibility paths, and unrelated edits.
-+The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) checks the scoped diff for stale comments and unrelated changes. Poteto-mode applies [unslop](../../skills/unslop/SKILL.md) to the PR description and commit bodies.
++The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) runs [deslop](../../skills/deslop/SKILL.md) on the diff before each commit. Poteto-mode applies [unslop](../../skills/unslop/SKILL.md) to the PR description and commit bodies.
  
  For prose, `$pstack-codex:unslop` takes a target and any extra rules you have:
  
@@ -182,7 +182,7 @@ index f608deb..21193db 100644
 +[`$pstack-codex:no-comments`](../../skills/no-comments/SKILL.md) spawns [Comment Sicko](../../agents/pstack-comment-sicko.toml), a read-only reviewer with a short keep list: license headers, doc comments on a public API, links that explain what code can't, behavior forced by an external dependency you can't reshape. Everything else goes. A surprise in your own code gets no such pass. The comment comes back as a refactor flag, and `$pstack-codex:no-comments` fixes the flags it accepts at the root cause. When a comment claims a constraint, "do not remove", the skill offers to encode the claim as a type, test, or lint. Either way, the comment comes out.
  
 -The division of labor is worth keeping straight. `/deslop` cleans slop out of the code, `$pstack-codex:unslop` cleans it out of prose, and `$pstack-codex:no-comments` hands the comments to a reviewer who didn't write them.
-+Inspect the code diff for cleanup, use [unslop](../../skills/unslop/SKILL.md) for prose, and send comment review to [no-comments](../../skills/no-comments/SKILL.md).
++Use [deslop](../../skills/deslop/SKILL.md) for code, [unslop](../../skills/unslop/SKILL.md) for prose, and send comment review to [no-comments](../../skills/no-comments/SKILL.md).
  
  **Pitfall:** cleanup is not optional polish. A diff with narrating comments and defensive dead weight reads as unfinished to reviewers, and the extra code is where the next bug hides. If the diff feels padded, say `deslop it` before you commit, not after review calls it out.
  
@@ -463,6 +463,51 @@ index ea7d2f5..7e2d3ab 100644
  
  ## Guardrails
  
+diff --git a/skills/deslop/SKILL.md b/skills/deslop/SKILL.md
+new file mode 100644
+index 0000000..9384593
+--- /dev/null
++++ b/skills/deslop/SKILL.md
+@@ -0,0 +1,31 @@
++---
++name: deslop
++description: "Strip slop from a branch's code diff before commit, keeping behavior."
++---
++
++# Deslop
++
++Strip the slop a branch adds to code. Keep behavior.
++
++## Scope
++
++Use the caller's files or diff. Otherwise use the current diff against the base branch, default `main`, including the working tree. Edit only lines the diff adds or changes, plus the lines a removal orphans.
++
++## Slop
++
++Slop is code the diff adds that the surrounding file would not have written. Judge each hunk against its own file's style, then against these classes:
++
++- **Restating comments.** A comment that repeats the next line or narrates the change ("now we", "added to fix"). Delete it. Leave every other comment to **no-comments**.
++- **Unsupported guards.** A `try`/`catch`, null check, fallback, retry, or validation on a path whose input is already trusted: an internal type, or a value checked at the boundary. Guards belong at system boundaries, per the **principle-boundary-discipline** skill. Keep a guard you cannot prove redundant, and report it open.
++- **Type escapes.** A cast to `any`, `as unknown as`, `# type: ignore`, `@ts-expect-error`, `!`, or `cast()` that only silences the checker. Fix the type, or report it open.
++- **Deep nesting.** Branches an early return or guard clause flattens.
++- **Dead weight.** Unused imports, variables, parameters, and helpers; a one-caller wrapper the diff introduced; a compatibility shim or flag with no caller. Apply the **principle-laziness-protocol** skill.
++- **Unrelated edits.** Reformatting, renames, and refactors outside the change's purpose. Revert them.
++- **Local style breaks.** Naming, logging, error handling, or test shape that the file's own patterns contradict.
++
++## Steps
++
++1. Read the scoped diff hunk by hunk, with enough of each file to know its style. Done when every hunk is marked clean or slop with its class.
++2. Fix each finding with the smallest edit. Change behavior only to fix a clear bug, and name the bug.
++3. Run the repo's checks for the touched paths: tests, type check, lint. Done when they pass, or every failure also fails on the base.
++4. Report in one to three sentences: removals by class, any bug fixed, and open guards or type escapes.
+diff --git a/skills/deslop/agents/openai.yaml b/skills/deslop/agents/openai.yaml
+new file mode 100644
+index 0000000..5b1f887
+--- /dev/null
++++ b/skills/deslop/agents/openai.yaml
+@@ -0,0 +1,2 @@
++policy:
++  allow_implicit_invocation: false
 diff --git a/skills/how/SKILL.md b/skills/how/SKILL.md
 index 4a8c1bb..4a654d6 100644
 --- a/skills/how/SKILL.md
@@ -660,10 +705,10 @@ index 3e08c73..a8af62e 100644
  
  ## 4. Report, prune by the rule, and encode failures
 diff --git a/skills/poteto-help/SKILL.md b/skills/poteto-help/SKILL.md
-index c113ec4..dbfcad4 100644
+index c113ec4..6219b9c 100644
 --- a/skills/poteto-help/SKILL.md
 +++ b/skills/poteto-help/SKILL.md
-@@ -3,162 +3,23 @@ name: poteto-help
+@@ -3,162 +3,24 @@ name: poteto-help
  description: Guides users through pstack setup, $pstack-codex:poteto-mode, and picking the skill, playbook, or principle for a task. Type $pstack-codex:poteto-help with a question.
  ---
  
@@ -837,6 +882,7 @@ index c113ec4..dbfcad4 100644
 +| Find precise terms for a problem | [reframe](../reframe/SKILL.md) |
 +| Compare implementations or design alternatives | [arena](../arena/SKILL.md), [architect](../architect/SKILL.md) |
 +| Parallelize independent slices | [swarm](../swarm/SKILL.md) |
++| Strip slop from a code diff before commit | [deslop](../deslop/SKILL.md) |
 +| Independently challenge a change | [interrogate](../interrogate/SKILL.md), [no-comments](../no-comments/SKILL.md) |
 +| Build a project verification driver | [create-verification-skill](../create-verification-skill/SKILL.md) |
 +| Understand or continue prior work | [recall](../recall/SKILL.md), [session pickup](../poteto-mode/playbooks/session-pickup.md) |
@@ -873,7 +919,7 @@ index 113fc6f..1994c54 100644
  - `$pstack-codex:ketchup` catches you up on this chat since your last message and lists every call that waits on you.
  - `$pstack-codex:poteto-mode full autopilot on this queue. each item is independent.`
 diff --git a/skills/poteto-mode/SKILL.md b/skills/poteto-mode/SKILL.md
-index b1351c3..27e5be6 100644
+index b1351c3..c1efb27 100644
 --- a/skills/poteto-mode/SKILL.md
 +++ b/skills/poteto-mode/SKILL.md
 @@ -5,7 +5,7 @@ description: poteto's agent style for concise, detailed responses, deliberate su
@@ -896,7 +942,7 @@ index b1351c3..27e5be6 100644
  - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 -- Before commit → `/deslop` from the `cursor-team-kit` plugin. Before review → **no-comments**.
 -- Shipping UI / IDE / CLI → `control-ui` or `control-cli` from `cursor-team-kit`.
-+- Before a requested commit, check the scoped diff for unnecessary changes, imports and comments. Before review, run the **no-comments** skill.
++- Before a requested commit, run the **deslop** skill. Before review, run the **no-comments** skill.
 +- For UI, IDE or CLI changes, run the real interface with the project's verification driver or a native Codex tool available on the current surface.
  - A number you measured → **benchmark-checklist**.
 -- PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a green stack → the **Shipping** playbook.
@@ -983,7 +1029,7 @@ index 853f9ec..5e15b9e 100644
  6. Stop when the predicate is met. A plateau is not a stop, so keep going and pivot your approach to push past it. Surface a genuine dead end rather than spinning, and never relax the predicate to declare victory.
  
 diff --git a/skills/poteto-mode/playbooks/autopilot-full.md b/skills/poteto-mode/playbooks/autopilot-full.md
-index 64b9b74..ee33f5a 100644
+index 64b9b74..e9ffd62 100644
 --- a/skills/poteto-mode/playbooks/autopilot-full.md
 +++ b/skills/poteto-mode/playbooks/autopilot-full.md
 @@ -4,22 +4,22 @@
@@ -996,7 +1042,7 @@ index 64b9b74..ee33f5a 100644
 +2. **Spawn one owner per PR, and keep its work where a replacement can find it.** Resolve the forge once for the program. GitHub CLI (`gh`) is the default. If `command -v origin` succeeds and Origin can resolve the repository, use `origin pr` for every PR operation. Otherwise stay on `gh` and record the fallback. Never require Graphite (`gt`). Each owner is a native Codex implementer with an isolated worktree that builds, opens its PR per `playbooks/opening-a-pr.md`, proves the change on the real artifact, babysits to green per `playbooks/babysit.md`, and merges only within the operator-authorized queue after steps 4 and 5 clear it. Where that playbook reports a rebase, the owner can rebase its own isolated branch. Publish a rewritten branch only when authorized.
  
 -   Open the PR early so CI and bots run alongside the work. The code is ready only after the slop-strip (the `deslop` skill from the `cursor-team-kit` plugin (`/deslop`)) and the `$pstack-codex:no-comments` pass, so the full swarm runs on finished code. Then rebase onto current trunk and report the code-ready head before self-proof, so verification runs on the base the patch lands on. Report every later head, and merge-ready once self-proof, CI, and babysit are done. Fix rounds stay on that base unless trunk conflicts, breaks CI, or lands a known concurrent change to the same files, because each rebase restarts CI. Run the repo's checks for the touched paths on the committed head before the code-ready push and before a later push that needs a verifier.
-+   Open the PR early so CI and bots run alongside the work. The code is ready only after a scoped diff cleanup and the `$pstack-codex:no-comments` pass, so the full swarm runs on finished code. Then rebase onto current trunk and report the code-ready head before self-proof, so verification runs on the base the patch lands on. Report every later head, and merge-ready once self-proof, CI, and babysit are done. Fix rounds stay on that base unless trunk conflicts, breaks CI, or lands a known concurrent change to the same files, because each rebase restarts CI. Run the repo's checks for the touched paths on the committed head before the code-ready push and before a later push that needs a verifier.
++   Open the PR early so CI and bots run alongside the work. The code is ready only after the `$pstack-codex:deslop` and `$pstack-codex:no-comments` passes, so the full swarm runs on finished code. Then rebase onto current trunk and report the code-ready head before self-proof, so verification runs on the base the patch lands on. Report every later head, and merge-ready once self-proof, CI, and babysit are done. Fix rounds stay on that base unless trunk conflicts, breaks CI, or lands a known concurrent change to the same files, because each rebase restarts CI. Run the repo's checks for the touched paths on the committed head before the code-ready push and before a later push that needs a verifier.
  
 -   Assume the VM dies. Soon after starting, push and start a decision trail in the root agent's store (path in the system prompt) per the **show-me-your-work** skill, then push each finished unit before you start the next. Whoever spawns a subagent records its id, state, and a stuck-after runtime from past runs of its kind in that store, so the root can probe it if the parent dies. Force-push only your own branch, with `--force-with-lease` pinned to the SHA you last pushed or took over, and on any push you did not make, stop and report to the root.
 +   Plan for an interrupted Codex session. Soon after starting, record a local checkpoint and start a decision trail in the shared decision log path assigned by the root per the **show-me-your-work** skill, then record each unit before starting the next. Push only within the authorized scope. Whoever spawns a subagent records its id, state, and a stuck-after runtime from past runs of its kind in that store, so the root can probe it if the parent dies. If a force-push was authorized, update only your assigned branch, with `--force-with-lease` pinned to the SHA you last pushed or took over, and on any push you did not make, stop and report to the root.
@@ -1108,7 +1154,7 @@ index dbcff8f..03fc4b3 100644
     - Accept only when the metric moves past noise and the gate stays green. Otherwise revert the change in full. A tweak that "might help" is not kept.
     - One commit per accepted fix, staging only the files you changed (`git add <files>`, never `-A`). Log the row either way, kept or reverted.
 diff --git a/skills/poteto-mode/playbooks/opening-a-pr.md b/skills/poteto-mode/playbooks/opening-a-pr.md
-index e7367ed..dafa457 100644
+index e7367ed..f51d86c 100644
 --- a/skills/poteto-mode/playbooks/opening-a-pr.md
 +++ b/skills/poteto-mode/playbooks/opening-a-pr.md
 @@ -2,7 +2,7 @@
@@ -1116,7 +1162,7 @@ index e7367ed..dafa457 100644
  Invoked at the end of every other playbook.
  
 -Work from a git worktree off trunk, and keep unrelated work out of it. Rebase into small, landable commits. Run `/deslop` from `cursor-team-kit` over the diff before commit.
-+Work from a git worktree off trunk, and keep unrelated work out of it. Rebase into small, landable commits. Check the scoped diff for generated clutter, stale comments and unrelated changes before commit. Open the PR only within the user's authorized scope.
++Work from a git worktree off trunk, and keep unrelated work out of it. Rebase into small, landable commits. Run `$pstack-codex:deslop` over the diff and drop generated clutter before commit. Open the PR only within the user's authorized scope.
  
  Title: `type(scope): subject`, naming a real symbol when one carries the change. Body: a one-minute briefing under 40 lines with these `##` headings in order, dropping empty ones: `## Why`, `## What changed`, `## Scope`, `## Tradeoffs` (only rejected alternatives a reviewer would otherwise ask about), `## Blast Radius`, `## Verification`.
  
