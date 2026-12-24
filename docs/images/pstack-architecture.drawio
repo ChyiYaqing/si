@@ -1,0 +1,93 @@
+<mxfile host="drawio">
+  <diagram name="pstack 四层系统架构" id="pstack-architecture">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1120" pageHeight="930" background="#FFFFFF" guides="1" connect="1" arrows="1" fold="1" pageScale="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;span style=&quot;font-size:31px;color:#162F4B;font-weight:700&quot;&gt;pstack&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:19px;color:#245BB9;font-weight:400&quot;&gt;四层系统架构&lt;/span&gt;&lt;/div&gt;" style="text;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="18" width="220" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="prompt" value="&lt;span style=&quot;font-size:21px;color:#FFFFFF;font-weight:700&quot;&gt;五要素 Prompt&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:18px;color:#E0EAF8;font-weight:400&quot;&gt;目标　·　完成标准　·　期望证据　·　已知线索　·　硬性约束&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#162F4B;strokeColor=#162F4B;" vertex="1" parent="1">
+          <mxGeometry x="260" y="16" width="720" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="routing" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;container=1;collapsible=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#ECF3FF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="120" width="1080" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="routing-label" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;span style=&quot;font-size:15px;color:#245BB9;font-weight:700&quot;&gt;01   /   ROUTER&lt;/span&gt;&lt;div style=&quot;margin-top:7px&quot;&gt;&lt;span style=&quot;font-size:20px;color:#162F4B;font-weight:700&quot;&gt;总控路由层&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" style="text;connectable=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=none;strokeColor=none;" vertex="1" parent="routing">
+          <mxGeometry x="22" y="26" width="212" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="router" value="&lt;span style=&quot;font-size:21px;color:#245BB9;font-weight:700&quot;&gt;/poteto-mode　识别任务意图&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:17px;color:#425976;font-weight:400&quot;&gt;continue 延续当前任务　·　new task 重新匹配剧本&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#FFFFFF;strokeColor=#8CAFE7;" vertex="1" parent="routing">
+          <mxGeometry x="240" y="20" width="720" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="playbooks" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;container=1;collapsible=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#F2EFFC;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="252" width="1080" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="playbooks-label" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;span style=&quot;font-size:15px;color:#6047AA;font-weight:700&quot;&gt;02   /   PLAYBOOKS&lt;/span&gt;&lt;div style=&quot;margin-top:7px&quot;&gt;&lt;span style=&quot;font-size:20px;color:#162F4B;font-weight:700&quot;&gt;剧本层&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" style="text;connectable=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=none;strokeColor=none;" vertex="1" parent="playbooks">
+          <mxGeometry x="22" y="86" width="212" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="standard" value="&lt;span style=&quot;font-size:21px;color:#6047AA;font-weight:700&quot;&gt;常规任务&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:17px;color:#425976;font-weight:400&quot;&gt;从 20+ 个标准剧本中匹配工作流&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#FFFFFF;strokeColor=#BAACE3;" vertex="1" parent="playbooks">
+          <mxGeometry x="240" y="22" width="348" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="dynamic" value="&lt;span style=&quot;font-size:21px;color:#6047AA;font-weight:700&quot;&gt;跨模块或非标准任务&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:17px;color:#425976;font-weight:400&quot;&gt;用 /figure-it-out 生成临时剧本&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#FFFFFF;strokeColor=#BAACE3;" vertex="1" parent="playbooks">
+          <mxGeometry x="612" y="22" width="348" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="plan" value="&lt;span style=&quot;font-size:20px;color:#6047AA;font-weight:700&quot;&gt;计划锁　将剧本步骤写入执行计划&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:17px;color:#425976;font-weight:400&quot;&gt;TodoWrite  /  update_plan&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#FFFFFF;strokeColor=#BAACE3;" vertex="1" parent="playbooks">
+          <mxGeometry x="240" y="140" width="720" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="skills" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;container=1;collapsible=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#ECF3FF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="504" width="1080" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="skills-label" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;span style=&quot;font-size:15px;color:#245BB9;font-weight:700&quot;&gt;03   /   SKILLS&lt;/span&gt;&lt;div style=&quot;margin-top:7px&quot;&gt;&lt;span style=&quot;font-size:20px;color:#162F4B;font-weight:700&quot;&gt;原子技能层&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" style="text;connectable=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=none;strokeColor=none;" vertex="1" parent="skills">
+          <mxGeometry x="22" y="31" width="212" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="execute" value="&lt;span style=&quot;font-size:21px;color:#245BB9;font-weight:700&quot;&gt;按计划调用技能&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:18px;color:#425976;font-weight:400&quot;&gt;/how　 ·　 /architect　 ·　 /interrogate　 ·　 /tdd　 ·　 /unslop&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#FFFFFF;strokeColor=#8CAFE7;" vertex="1" parent="skills">
+          <mxGeometry x="240" y="22" width="720" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="principles" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;container=1;collapsible=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#E6F6F2;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="646" width="1080" height="158" as="geometry" />
+        </mxCell>
+        <mxCell id="principles-label" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;span style=&quot;font-size:15px;color:#007566;font-weight:700&quot;&gt;04   /   PRINCIPLES&lt;/span&gt;&lt;div style=&quot;margin-top:7px&quot;&gt;&lt;span style=&quot;font-size:20px;color:#162F4B;font-weight:700&quot;&gt;底层原则与模型路由层&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" style="text;connectable=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=none;strokeColor=none;" vertex="1" parent="principles">
+          <mxGeometry x="22" y="45" width="212" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="verify" value="&lt;span style=&quot;font-size:21px;color:#007566;font-weight:700&quot;&gt;Prove It Works　用运行证据验收&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:18px;color:#425976;font-weight:400&quot;&gt;按需加载 24 条工程原则，按角色选择模型&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#FFFFFF;strokeColor=#73BDB0;" vertex="1" parent="principles">
+          <mxGeometry x="240" y="22" width="720" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="deliver" value="&lt;span style=&quot;font-size:21px;color:#FFFFFF;font-weight:700&quot;&gt;验证通过，按任务要求交付&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:17px;color:#D8F5ED;font-weight:400&quot;&gt;如需提交 PR，使用独立的 Git Worktree 并整理为原子提交&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#00685E;strokeColor=#00685E;" vertex="1" parent="1">
+          <mxGeometry x="260" y="830" width="720" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="prompt-to-router" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#425976;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontColor=#425976;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="prompt" target="router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="router-to-standard" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#425976;exitX=0.241667;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontColor=#425976;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="router" target="standard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="standard-to-plan" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#425976;exitX=0.5;exitY=1;entryX=0.241667;entryY=0;exitPerimeter=0;entryPerimeter=0;fontColor=#425976;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="standard" target="plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="router-to-dynamic" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#425976;exitX=0.758333;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontColor=#425976;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="router" target="dynamic">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dynamic-to-plan" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#425976;exitX=0.5;exitY=1;entryX=0.758333;entryY=0;exitPerimeter=0;entryPerimeter=0;fontColor=#425976;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="dynamic" target="plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="plan-to-execute" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#425976;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontColor=#425976;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="plan" target="execute">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="execute-to-verify" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#425976;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontColor=#425976;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="execute" target="verify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="verify-to-deliver" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#007566;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontColor=#007566;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="verify" target="deliver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="verify-to-execute" value="验证失败&lt;br&gt;或&lt;br&gt;证据不足" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#B54718;exitX=1;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontColor=#B54718;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;" edge="1" parent="1" source="verify" target="execute">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="725" />
+              <mxPoint x="1040" y="569" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,87 @@
+<mxfile host="drawio">
+  <diagram name="粘性会话与任务切换" id="pstack-sticky">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="620" background="#FFFFFF" guides="1" connect="1" arrows="1" fold="1" pageScale="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="input" value="&lt;span style=&quot;font-size:21px;color:#FFFFFF;font-weight:700&quot;&gt;/poteto-mode&lt;/span&gt;" style="rounded=1;arcSize=100;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#162F4B;strokeColor=#162F4B;" vertex="1" parent="1">
+          <mxGeometry x="380" y="18" width="320" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="router" value="&lt;span style=&quot;font-size:21px;color:#245BB9;font-weight:700&quot;&gt;总控路由层&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:17px;color:#425976;font-weight:400&quot;&gt;识别任务类型&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#ECF3FF;strokeColor=#8CAFE7;" vertex="1" parent="1">
+          <mxGeometry x="380" y="105" width="320" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="plan" value="&lt;span style=&quot;font-size:21px;color:#6047AA;font-weight:700&quot;&gt;加载匹配的剧本&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:17px;color:#425976;font-weight:400&quot;&gt;建立执行计划&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#F2EFFC;strokeColor=#BAACE3;" vertex="1" parent="1">
+          <mxGeometry x="380" y="215" width="320" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="execute" value="&lt;span style=&quot;font-size:21px;color:#245BB9;font-weight:700&quot;&gt;执行当前步骤&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#ECF3FF;strokeColor=#8CAFE7;" vertex="1" parent="1">
+          <mxGeometry x="380" y="325" width="320" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="followup" value="&lt;span style=&quot;font-size:19px;color:#855009;font-weight:700&quot;&gt;后续输入&lt;/span&gt;" style="rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#FFF4DC;strokeColor=#D7A13B;" vertex="1" parent="1">
+          <mxGeometry x="425" y="416" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="switch" value="&lt;span style=&quot;font-size:21px;color:#6047AA;font-weight:700&quot;&gt;new task&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:17px;color:#425976;font-weight:400&quot;&gt;切换任务，重新路由&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#F2EFFC;strokeColor=#BAACE3;" vertex="1" parent="1">
+          <mxGeometry x="30" y="425" width="245" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="resume" value="&lt;span style=&quot;font-size:21px;color:#007566;font-weight:700&quot;&gt;continue / do it&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:17px;color:#425976;font-weight:400&quot;&gt;延续当前工作流&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#E6F6F2;strokeColor=#73BDB0;" vertex="1" parent="1">
+          <mxGeometry x="800" y="310" width="245" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="change" value="&lt;span style=&quot;font-size:21px;color:#007566;font-weight:700&quot;&gt;补充要求&lt;/span&gt;&lt;div style=&quot;margin-top:5px&quot;&gt;&lt;span style=&quot;font-size:17px;color:#425976;font-weight:400&quot;&gt;更新当前任务约束&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#E6F6F2;strokeColor=#73BDB0;" vertex="1" parent="1">
+          <mxGeometry x="800" y="427" width="245" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="finish" value="&lt;span style=&quot;font-size:19px;color:#FFFFFF;font-weight:700&quot;&gt;任务完成后验证并交付&lt;/span&gt;" style="rounded=1;arcSize=100;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#162F4B;fillColor=#00685E;strokeColor=#00685E;" vertex="1" parent="1">
+          <mxGeometry x="380" y="546" width="320" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="input-to-router" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#425976;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontColor=#425976;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="input" target="router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="router-to-plan" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#425976;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontColor=#425976;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="router" target="plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="plan-to-execute" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#425976;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontColor=#425976;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="plan" target="execute">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="execute-to-followup" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#425976;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontColor=#425976;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="execute" target="followup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="followup-to-switch" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#6047AA;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontColor=#6047AA;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="followup" target="switch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="switch-to-router" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#6047AA;exitX=0.5;exitY=0;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontColor=#6047AA;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;" edge="1" parent="1" source="switch" target="router">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="152.5" y="144" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="followup-to-change" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#007566;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontColor=#007566;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="followup" target="change">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="followup-to-resume" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#007566;exitX=0.75;exitY=0.25;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;fontColor=#007566;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="followup" target="resume">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="750" y="441" />
+              <mxPoint x="750" y="407" />
+              <mxPoint x="922.5" y="407" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="resume-to-execute" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#007566;exitX=0;exitY=0.5;entryX=1;entryY=0.363636;exitPerimeter=0;entryPerimeter=0;fontColor=#007566;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;" edge="1" parent="1" source="resume" target="execute">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="change-to-execute" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#007566;exitX=1;exitY=0.5;entryX=1;entryY=0.12;exitPerimeter=0;entryPerimeter=0;fontColor=#007566;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;" edge="1" parent="1" source="change" target="execute">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1070" y="466" />
+              <mxPoint x="1070" y="260" />
+              <mxPoint x="750" y="260" />
+              <mxPoint x="750" y="332.92" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="followup-to-finish" value="" style="orthogonalLoop=1;edgeStyle=none;rounded=1;jettySize=auto;html=1;endArrow=block;endSize=8;endFill=1;strokeWidth=2.2;strokeColor=#007566;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontColor=#007566;fontFamily=Helvetica;fontSize=17;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="followup" target="finish">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
